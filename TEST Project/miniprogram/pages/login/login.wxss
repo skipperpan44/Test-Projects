@@ -1,0 +1,41 @@
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  gap: 18rpx;
+}
+
+.logo {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 20rpx;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.input {
+  width: 80%;
+  background: #f1f5f9;
+  border-radius: 12rpx;
+  padding: 16rpx;
+}
+
+.code-row {
+  width: 80%;
+  display: flex;
+  gap: 12rpx;
+  align-items: center;
+}
+
+.code-input {
+  flex: 1;
+}
+
+.secondary-btn {
+  padding: 0 16rpx;
+}

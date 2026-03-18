@@ -1,0 +1,29 @@
+﻿<view class="container" wx:if="{{station && package}}">
+  <view class="card">
+    <view class="section-title">确认信息</view>
+    <view class="info-row">
+      <text class="label">站点</text>
+      <text>{{station.name}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">套餐</text>
+      <text>{{package.name}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">时长</text>
+      <text>{{package.duration_minutes}} 分钟</text>
+    </view>
+    <view class="info-row">
+      <text class="label">工位</text>
+      <text>{{bayId ? bayId : "自动分配"}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">费用</view>
+    <view class="price">￥{{package.price}}</view>
+  </view>
+
+  <view class="primary-btn" bindtap="payAndStart" wx:if="{{!creating}}">模拟支付并启动</view>
+  <view class="secondary-btn" bindtap="justOrder" wx:if="{{!creating}}">仅下单</view>
+</view>

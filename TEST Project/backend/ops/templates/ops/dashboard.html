@@ -1,0 +1,102 @@
+﻿<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>自助洗车 OA 看板</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif; margin: 0; background: #f6f7fb; color: #0f172a; }
+    header { background: #0f766e; color: white; padding: 16px 24px; }
+    .container { padding: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 8px 20px rgba(15,23,42,0.08); }
+    .card h3 { margin: 0 0 12px; font-size: 16px; }
+    .stat { font-size: 24px; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    .tag { display: inline-block; padding: 4px 8px; border-radius: 999px; background: #e6fffb; color: #0f766e; font-size: 12px; margin-right: 6px; }
+    .links a { margin-right: 12px; color: #0f766e; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>自助洗车 OA 看板（近 {{ days }} 天）</h2>
+  </header>
+
+  <div class="container">
+    <div class="links">
+      <a href="/admin/" target="_blank">进入 Django Admin</a>
+      <a href="/admin/api/station/" target="_blank">站点管理</a>
+      <a href="/admin/api/order/" target="_blank">订单管理</a>
+      <a href="/admin/api/washbay/" target="_blank">工位管理</a>
+    </div>
+
+    <div class="grid" style="margin-top: 16px;">
+      <div class="card"><h3>订单总量</h3><div class="stat">{{ total_orders }}</div></div>
+      <div class="card"><h3>取消率</h3><div class="stat">{{ cancel_rate }}%</div></div>
+      <div class="card"><h3>完成率</h3><div class="stat">{{ completion_rate }}%</div></div>
+      <div class="card"><h3>平均服务时长</h3><div class="stat">{% if avg_duration %}{{ avg_duration }} 分钟{% else %}-{% endif %}</div></div>
+      <div class="card"><h3>工位状态</h3>
+        <div class="tag">空闲 {{ bay_counts.idle }}</div>
+        <div class="tag">使用中 {{ bay_counts.busy }}</div>
+        <div class="tag">维护 {{ bay_counts.maintenance }}</div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top: 16px;">
+      <div class="card">
+        <h3>日客流（订单量）</h3>
+        <canvas id="dailyChart"></canvas>
+      </div>
+      <div class="card">
+        <h3>小时峰谷分布</h3>
+        <canvas id="hourlyChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 16px;">
+      <h3>站点空闲率（估算）</h3>
+      <table>
+        <thead><tr><th>站点</th><th>空闲率</th></tr></thead>
+        <tbody>
+          {% for s in station_util %}
+          <tr><td>{{ s.name }}</td><td>{{ s.free_rate }}%</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div style="margin-top:8px; color:#64748b; font-size:12px;">注：基于订单时长估算，后续可接入设备日志。</div>
+    </div>
+  </div>
+
+  <script>
+    const dailyCtx = document.getElementById('dailyChart');
+    new Chart(dailyCtx, {
+      type: 'bar',
+      data: {
+        labels: {{ daily_labels|safe }},
+        datasets: [{
+          label: '订单量',
+          data: {{ daily_counts|safe }},
+          backgroundColor: '#0f766e'
+        }]
+      }
+    });
+
+    const hourlyCtx = document.getElementById('hourlyChart');
+    new Chart(hourlyCtx, {
+      type: 'line',
+      data: {
+        labels: {{ hourly_labels|safe }},
+        datasets: [{
+          label: '订单量',
+          data: {{ hourly_counts|safe }},
+          borderColor: '#0f766e',
+          backgroundColor: 'rgba(15,118,110,0.2)',
+          fill: true
+        }]
+      }
+    });
+  </script>
+</body>
+</html>

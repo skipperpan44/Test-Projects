@@ -1,0 +1,19 @@
+.picker {
+  padding: 16rpx;
+  background: #f1f5f9;
+  border-radius: 12rpx;
+}
+
+.textarea {
+  width: 100%;
+  height: 200rpx;
+  background: #f1f5f9;
+  border-radius: 12rpx;
+  padding: 16rpx;
+}
+
+.input {
+  background: #f1f5f9;
+  border-radius: 12rpx;
+  padding: 16rpx;
+}

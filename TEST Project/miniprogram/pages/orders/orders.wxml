@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">当前订单</view>
+    <view class="secondary-btn" bindtap="goHistory">历史订单</view>
+  </view>
+
+  <view class="card" wx:for="{{orders}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+    <view class="order-title">订单 #{{item.id}}</view>
+    <view class="muted">{{item.station.name}}</view>
+    <view class="muted">{{item.package.name}} · ￥{{item.amount}}</view>
+    <view class="status">状态：{{item.status}}</view>
+    <view class="row">
+      <view class="secondary-btn" wx:if="{{item.status === 'paid' || item.status === 'pending'}}" data-id="{{item.id}}" bindtap="startOrder">启动洗车</view>
+    </view>
+  </view>
+
+  <view class="card empty-state" wx:if="{{orders.length === 0}}">
+    <view class="empty-text">暂无活跃订单</view>
+  </view>
+</view>

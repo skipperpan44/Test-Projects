@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">地图导航</view>
+    <map class="map" longitude="{{longitude}}" latitude="{{latitude}}" markers="{{markers}}" bindmarkertap="onMarkerTap"></map>
+  </view>
+
+  <view class="card">
+    <view class="sort-row">
+      <view class="sort-btn {{sort === 'distance' ? 'active' : ''}}" data-sort="distance" bindtap="changeSort">距离</view>
+      <view class="sort-btn {{sort === 'rating' ? 'active' : ''}}" data-sort="rating" bindtap="changeSort">评分</view>
+      <view class="sort-btn {{sort === 'available' ? 'active' : ''}}" data-sort="available" bindtap="changeSort">空闲</view>
+    </view>
+    <block wx:for="{{stations}}" wx:key="id">
+      <view class="station" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="station-main">
+          <view class="station-name">{{item.name}}</view>
+          <view class="muted">{{item.address}}</view>
+          <view class="row">
+            <text class="tag">空闲 {{item.available_bays}}</text>
+            <text class="tag">评分 {{item.rating}}</text>
+            <text class="tag" wx:if="{{item.distance_km}}">{{item.distance_km}} km</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view class="empty-state" wx:if="{{stations.length === 0}}">
+      <view class="empty-text">暂无站点</view>
+    </view>
+  </view>
+</view>

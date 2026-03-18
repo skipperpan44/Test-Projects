@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="card profile-card" bindtap="onAvatarTap">
+    <image class="avatar" src="/assets/logo.png"></image>
+    <!-- TODO: 可替换为用户头像或品牌LOGO -->
+    <view class="profile-info">
+      <view class="profile-name">{{user && user.profile ? user.profile.nickname || "用户" : "未登录"}}</view>
+      <view class="muted">OpenID: {{user && user.profile ? user.profile.openid : "-"}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">我的收藏</view>
+    <block wx:for="{{favorites}}" wx:key="id">
+      <view class="favorite-item" bindtap="goStation" data-id="{{item.station.id}}">
+        <view class="station-name">{{item.station.name}}</view>
+        <view class="muted">{{item.station.address}}</view>
+      </view>
+    </block>
+    <view class="empty-state" wx:if="{{favorites.length === 0}}">
+      <view class="empty-text">暂无收藏</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">更多服务</view>
+    <view class="action-row" bindtap="goHistory">历史订单</view>
+    <view class="action-row" bindtap="goFeedback">问题反馈</view>
+  </view>
+</view>

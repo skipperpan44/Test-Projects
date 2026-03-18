@@ -1,0 +1,20 @@
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+  font-size: 26rpx;
+}
+
+.label {
+  color: #64748b;
+}
+
+.price {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.secondary-btn {
+  margin-top: 16rpx;
+}

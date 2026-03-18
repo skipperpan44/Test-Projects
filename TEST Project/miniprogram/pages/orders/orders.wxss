@@ -1,0 +1,10 @@
+.order-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 6rpx;
+}
+
+.status {
+  margin-top: 10rpx;
+  color: #0f766e;
+}

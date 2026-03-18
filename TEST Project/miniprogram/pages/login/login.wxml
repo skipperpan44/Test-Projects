@@ -1,0 +1,13 @@
+<view class="container login-container">
+  <image class="logo" src="/assets/logo.png"></image>
+  <view class="title">手机号登录</view>
+  <view class="muted">验证码会打印在后端控制台</view>
+
+  <input class="input" placeholder="请输入手机号" keyboard-type="number" bindinput="onPhoneInput" />
+  <view class="code-row">
+    <input class="input code-input" placeholder="请输入验证码" keyboard-type="number" bindinput="onCodeInput" />
+    <button class="secondary-btn" size="mini" bindtap="requestCode" disabled="{{sending}}">获取验证码</button>
+  </view>
+
+  <button class="primary-btn" bindtap="login">登录</button>
+</view>

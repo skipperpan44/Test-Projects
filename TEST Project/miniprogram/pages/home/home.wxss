@@ -1,0 +1,41 @@
+.banner {
+  width: 100%;
+  height: 280rpx;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.quick-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.action {
+  flex: 1;
+  background: #e6fffb;
+  color: #0f766e;
+  border-radius: 16rpx;
+  padding: 18rpx 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.station-item {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.station-item:last-child {
+  border-bottom: none;
+}
+
+.station-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 6rpx;
+}
+
+.row {
+  margin-top: 12rpx;
+}

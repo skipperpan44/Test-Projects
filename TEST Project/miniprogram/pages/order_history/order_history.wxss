@@ -1,0 +1,9 @@
+.history-card {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.history-info {
+  flex: 1;
+}

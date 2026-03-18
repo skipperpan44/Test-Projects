@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">历史订单</view>
+    <view class="secondary-btn" bindtap="toggleManage">{{manageMode ? "完成" : "管理"}}</view>
+  </view>
+
+  <checkbox-group wx:if="{{manageMode}}" bindchange="onSelectChange">
+    <block wx:for="{{orders}}" wx:key="id">
+      <view class="card history-card">
+        <checkbox value="{{item.id}}" />
+        <view class="history-info" bindtap="goDetail" data-id="{{item.id}}">
+          <view class="order-title">订单 #{{item.id}}</view>
+          <view class="muted">{{item.station.name}} · {{item.package.name}}</view>
+          <view class="muted">状态：{{item.status}}</view>
+        </view>
+      </view>
+    </block>
+  </checkbox-group>
+
+  <block wx:if="{{!manageMode}}">
+    <block wx:for="{{orders}}" wx:key="id">
+      <view class="card" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="order-title">订单 #{{item.id}}</view>
+        <view class="muted">{{item.station.name}} · {{item.package.name}}</view>
+        <view class="muted">状态：{{item.status}}</view>
+      </view>
+    </block>
+  </block>
+
+  <view class="card empty-state" wx:if="{{orders.length === 0}}">
+    <view class="empty-text">暂无历史订单</view>
+  </view>
+
+  <view class="card" wx:if="{{manageMode}}">
+    <view class="primary-btn" bindtap="deleteSelected">删除选中</view>
+  </view>
+</view>

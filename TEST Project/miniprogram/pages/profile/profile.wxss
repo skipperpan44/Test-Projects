@@ -1,0 +1,32 @@
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #e2e8f0;
+}
+
+.profile-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.favorite-item {
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.favorite-item:last-child {
+  border-bottom: none;
+}
+
+.action-row {
+  padding: 16rpx 0;
+  color: #0f766e;
+  font-weight: 600;
+}

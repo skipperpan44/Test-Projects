@@ -1,0 +1,27 @@
+<view class="container">
+  <image class="banner" src="/assets/banner.png" mode="aspectFill"></image>
+  <!-- TODO: 可替换为线上免费横幅图，当前为占位图 -->
+
+  <view class="card quick-actions">
+    <view class="action" bindtap="goStations">附近站点</view>
+    <view class="action" bindtap="scanStart">扫码启动</view>
+    <view class="action" bindtap="goOrders">我的订单</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">推荐站点</view>
+    <block wx:for="{{stations}}" wx:key="id">
+      <view class="station-item" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="station-name">{{item.name}}</view>
+        <view class="muted">{{item.address}}</view>
+        <view class="row">
+          <text class="tag">空闲 {{item.available_bays}}</text>
+          <text class="tag">评分 {{item.rating}}</text>
+        </view>
+      </view>
+    </block>
+    <view class="empty-state" wx:if="{{stations.length === 0}}">
+      <view class="empty-text">暂无推荐站点</view>
+    </view>
+  </view>
+</view>
