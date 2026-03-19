@@ -1,13 +1,14 @@
 <view class="container">
+  <!-- 用户卡片（点击头像可退出/切换账号） -->
   <view class="card profile-card" bindtap="onAvatarTap">
     <image class="avatar" src="/assets/logo.png"></image>
-    <!-- TODO: 可替换为用户头像或品牌LOGO -->
     <view class="profile-info">
       <view class="profile-name">{{user && user.profile ? user.profile.nickname || "用户" : "未登录"}}</view>
       <view class="muted">OpenID: {{user && user.profile ? user.profile.openid : "-"}}</view>
     </view>
   </view>
 
+  <!-- 收藏列表 -->
   <view class="card">
     <view class="section-title">我的收藏</view>
     <block wx:for="{{favorites}}" wx:key="id">
@@ -21,6 +22,7 @@
     </view>
   </view>
 
+  <!-- 其他入口 -->
   <view class="card">
     <view class="section-title">更多服务</view>
     <view class="action-row" bindtap="goHistory">历史订单</view>

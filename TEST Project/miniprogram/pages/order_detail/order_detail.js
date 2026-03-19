@@ -8,9 +8,11 @@ Page({
   },
   onLoad(options) {
     const id = options.id;
+    // 订单详情需要登录
     if (!requireAuth(`/pages/order_detail/order_detail?id=${id}`)) return;
     this.fetchOrder(id);
   },
+  // 拉取订单详情
   fetchOrder(id) {
     this.setData({ loading: true });
     request({ url: `/orders/${id}` })
@@ -24,6 +26,7 @@ Page({
         this.setData({ loading: false });
       });
   },
+  // 退订订单（pending/paid）
   cancelOrder() {
     const { order } = this.data;
     if (!order) return;
@@ -36,6 +39,7 @@ Page({
         wx.showToast({ title: "退订失败", icon: "none" });
       });
   },
+  // 结算订单（running）
   completeOrder() {
     const { order } = this.data;
     if (!order) return;

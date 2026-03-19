@@ -1,13 +1,24 @@
-<view class="container login-container">
-  <image class="logo" src="/assets/logo.png"></image>
-  <view class="title">手机号登录</view>
-  <view class="muted">验证码会打印在后端控制台</view>
-
-  <input class="input" placeholder="请输入手机号" keyboard-type="number" bindinput="onPhoneInput" />
-  <view class="code-row">
-    <input class="input code-input" placeholder="请输入验证码" keyboard-type="number" bindinput="onCodeInput" />
-    <button class="secondary-btn" size="mini" bindtap="requestCode" disabled="{{sending}}">获取验证码</button>
+<view class="login-page">
+  <!-- 顶部品牌区 -->
+  <view class="brand">
+    <image class="logo" src="/assets/logo.png"></image>
+    <view class="title">自助洗车</view>
+    <view class="subtitle">手机号验证码登录</view>
   </view>
 
-  <button class="primary-btn" bindtap="login">登录</button>
+  <!-- 登录表单 -->
+  <view class="card form">
+    <view class="field">
+      <text class="label">手机号</text>
+      <input class="input" type="number" maxlength="11" placeholder="请输入手机号" bindinput="onPhoneInput" />
+    </view>
+    <view class="field">
+      <text class="label">验证码</text>
+      <view class="code-row">
+        <input class="input code-input" type="number" maxlength="6" placeholder="请输入验证码" bindinput="onCodeInput" />
+        <button class="code-btn" size="mini" bindtap="requestCode" loading="{{sending}}">获取验证码</button>
+      </view>
+    </view>
+    <button class="login-btn" type="primary" bindtap="login">登录</button>
+  </view>
 </view>

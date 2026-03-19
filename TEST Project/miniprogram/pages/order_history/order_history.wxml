@@ -1,37 +1,36 @@
 <view class="container">
-  <view class="card">
+  <!-- 顶部操作栏 -->
+  <view class="card history-header">
     <view class="section-title">历史订单</view>
-    <view class="secondary-btn" bindtap="toggleManage">{{manageMode ? "完成" : "管理"}}</view>
+    <view class="manage-btn" bindtap="toggleManage">{{manageMode ? '完成' : '管理'}}</view>
   </view>
 
-  <checkbox-group wx:if="{{manageMode}}" bindchange="onSelectChange">
-    <block wx:for="{{orders}}" wx:key="id">
-      <view class="card history-card">
-        <checkbox value="{{item.id}}" />
-        <view class="history-info" bindtap="goDetail" data-id="{{item.id}}">
-          <view class="order-title">订单 #{{item.id}}</view>
-          <view class="muted">{{item.station.name}} · {{item.package.name}}</view>
-          <view class="muted">状态：{{item.status}}</view>
-        </view>
-      </view>
-    </block>
-  </checkbox-group>
-
-  <block wx:if="{{!manageMode}}">
-    <block wx:for="{{orders}}" wx:key="id">
-      <view class="card" bindtap="goDetail" data-id="{{item.id}}">
-        <view class="order-title">订单 #{{item.id}}</view>
-        <view class="muted">{{item.station.name}} · {{item.package.name}}</view>
-        <view class="muted">状态：{{item.status}}</view>
-      </view>
-    </block>
-  </block>
-
-  <view class="card empty-state" wx:if="{{orders.length === 0}}">
-    <view class="empty-text">暂无历史订单</view>
-  </view>
-
+  <!-- 管理模式工具栏 -->
   <view class="card" wx:if="{{manageMode}}">
-    <view class="primary-btn" bindtap="deleteSelected">删除选中</view>
+    <checkbox-group bindchange="onSelectChange">
+      <block wx:for="{{orders}}" wx:key="id">
+        <view class="order-item">
+          <checkbox value="{{item.id}}"></checkbox>
+          <view class="order-info" bindtap="goDetail" data-id="{{item.id}}">
+            <view class="order-title">{{item.station.name}}</view>
+            <view class="muted">套餐：{{item.package.name}} · {{item.status}}</view>
+          </view>
+        </view>
+      </block>
+    </checkbox-group>
+    <view class="danger-btn" bindtap="deleteSelected">删除</view>
+  </view>
+
+  <!-- 普通模式列表 -->
+  <view class="card" wx:if="{{!manageMode}}">
+    <block wx:for="{{orders}}" wx:key="id">
+      <view class="order-item" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="order-title">{{item.station.name}}</view>
+        <view class="muted">套餐：{{item.package.name}} · {{item.status}}</view>
+      </view>
+    </block>
+    <view class="empty-state" wx:if="{{orders.length === 0}}">
+      <view class="empty-text">暂无历史订单</view>
+    </view>
   </view>
 </view>

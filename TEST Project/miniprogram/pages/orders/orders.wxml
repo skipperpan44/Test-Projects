@@ -1,20 +1,29 @@
 <view class="container">
+  <!-- 顶部入口：历史订单 -->
+  <view class="card history-entry" bindtap="goHistory">
+    <text>历史订单</text>
+    <text class="muted">查看已完成/已退订</text>
+  </view>
+
+  <!-- 活跃订单列表 -->
   <view class="card">
     <view class="section-title">当前订单</view>
-    <view class="secondary-btn" bindtap="goHistory">历史订单</view>
-  </view>
+    <block wx:for="{{orders}}" wx:key="id">
+      <view class="order-item" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="row between">
+          <text class="order-title">{{item.station.name}}</text>
+          <text class="status">{{item.status}}</text>
+        </view>
+        <view class="muted">套餐：{{item.package.name}} · ￥{{item.amount}}</view>
+        <view class="row">
+          <button class="mini-btn" size="mini" bindtap="startOrder" data-id="{{item.id}}">启动</button>
+        </view>
+      </view>
+    </block>
 
-  <view class="card" wx:for="{{orders}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
-    <view class="order-title">订单 #{{item.id}}</view>
-    <view class="muted">{{item.station.name}}</view>
-    <view class="muted">{{item.package.name}} · ￥{{item.amount}}</view>
-    <view class="status">状态：{{item.status}}</view>
-    <view class="row">
-      <view class="secondary-btn" wx:if="{{item.status === 'paid' || item.status === 'pending'}}" data-id="{{item.id}}" bindtap="startOrder">启动洗车</view>
+    <!-- 空态提示 -->
+    <view class="empty-state" wx:if="{{orders.length === 0}}">
+      <view class="empty-text">暂无订单</view>
     </view>
-  </view>
-
-  <view class="card empty-state" wx:if="{{orders.length === 0}}">
-    <view class="empty-text">暂无活跃订单</view>
   </view>
 </view>

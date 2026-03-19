@@ -1,4 +1,5 @@
-﻿const demoStations = [
+// 离线演示数据：用于无后端时的页面渲染
+const demoStations = [
   {
     id: 1,
     name: "虹桥自助洗车站",
@@ -50,6 +51,7 @@
   }
 ];
 
+// 演示订单数据
 const demoOrders = [
   {
     id: 9001,
@@ -62,6 +64,7 @@ const demoOrders = [
   }
 ];
 
+// 演示收藏数据
 const demoFavorites = [
   {
     id: 3001,
@@ -74,6 +77,7 @@ function matchStation(id) {
   return demoStations.find((item) => String(item.id) === String(id));
 }
 
+// 根据请求路径/方法返回 mock 数据
 function mockResponse(url, method, data) {
   if (url.startsWith("/stations")) {
     const parts = url.split("/");

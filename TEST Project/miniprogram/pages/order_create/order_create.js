@@ -13,10 +13,12 @@ Page({
     const packageId = options.package_id;
     const bayId = options.bay_id || null;
     const redirectUrl = `/pages/order_create/order_create?station_id=${stationId}&package_id=${packageId}&bay_id=${bayId || ""}`;
+    // 下单页需要登录
     if (!requireAuth(redirectUrl)) return;
     this.setData({ bayId });
     this.fetchStation(stationId, packageId);
   },
+  // 拉取站点详情与指定套餐信息
   fetchStation(stationId, packageId) {
     request({ url: `/stations/${stationId}` })
       .then((data) => {
@@ -27,6 +29,7 @@ Page({
         this.setData({ station: null, package: null });
       });
   },
+  // 创建订单（payNow=true 模拟支付并启动）
   createOrder(payNow) {
     const { station, package: pkg, bayId } = this.data;
     if (!station || !pkg) {
@@ -45,6 +48,7 @@ Page({
       }
     })
       .then((order) => {
+        // 若选择“支付并启动”，则调用启动接口
         if (payNow) {
           return request({ url: `/orders/${order.id}/start`, method: "POST" });
         }

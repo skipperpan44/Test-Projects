@@ -1,59 +1,57 @@
+/* 封面图 */
 .cover {
   width: 100%;
-  height: 300rpx;
+  height: 280rpx;
   border-radius: 20rpx;
   margin-bottom: 20rpx;
 }
 
 .station-name {
-  font-size: 32rpx;
-  font-weight: 600;
+  font-size: 30rpx;
+  font-weight: 700;
   margin-bottom: 8rpx;
 }
 
+/* 工位网格 */
 .bay-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12rpx;
 }
 
 .bay {
-  padding: 16rpx 0;
-  border-radius: 14rpx;
-  text-align: center;
+  padding: 16rpx;
+  border-radius: 12rpx;
   background: #f1f5f9;
-  font-size: 24rpx;
+}
+
+.bay.selected {
+  border: 2rpx solid #0f766e;
 }
 
 .bay.idle {
-  background: #dcfce7;
-  color: #166534;
+  background: #ecfdf3;
 }
 
 .bay.busy {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: #fef2f2;
 }
 
 .bay.maintenance {
-  background: #e2e8f0;
-  color: #475569;
+  background: #f8fafc;
 }
 
-.bay.active {
-  border: 2rpx solid #0f766e;
-}
-
+/* 套餐卡片 */
 .package {
   padding: 16rpx;
-  border-radius: 16rpx;
-  background: #f8fafc;
+  border-radius: 12rpx;
+  border: 1rpx solid #e2e8f0;
   margin-bottom: 12rpx;
 }
 
-.package.active {
-  background: #e6fffb;
-  border: 2rpx solid #0f766e;
+.package.selected {
+  border-color: #0f766e;
+  background: #f0fdfa;
 }
 
 .package-name {
@@ -61,13 +59,15 @@
   font-weight: 600;
 }
 
-.price {
-  margin-top: 8rpx;
-  font-weight: 600;
+.package-price {
   color: #0f766e;
+  font-weight: 700;
+  margin-top: 8rpx;
 }
 
-.bay-status {
-  font-size: 20rpx;
-  margin-top: 6rpx;
+/* 主按钮 */
+.primary-btn {
+  margin: 20rpx 0 40rpx;
+  background: #0f766e;
+  color: #fff;
 }

@@ -1,10 +1,23 @@
-.banner {
-  width: 100%;
-  height: 280rpx;
+/* 轮播容器：圆角 + 截断溢出 */
+.banner-wrap {
   border-radius: 20rpx;
+  overflow: hidden;
   margin-bottom: 20rpx;
 }
 
+/* swiper 尺寸 */
+.banner-swiper {
+  width: 100%;
+  height: 280rpx;
+}
+
+/* Banner 图片 */
+.banner {
+  width: 100%;
+  height: 280rpx;
+}
+
+/* 快捷入口布局 */
 .quick-actions {
   display: flex;
   justify-content: space-between;
@@ -19,8 +32,23 @@
   padding: 18rpx 0;
   text-align: center;
   font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
 }
 
+.action-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.action text {
+  font-size: 26rpx;
+  line-height: 1.2;
+}
+
+/* 推荐站点列表样式 */
 .station-item {
   padding: 16rpx 0;
   border-bottom: 1rpx solid #f1f5f9;

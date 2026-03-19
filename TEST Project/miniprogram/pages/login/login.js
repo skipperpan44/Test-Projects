@@ -3,25 +3,33 @@ const { navigateAfterLogin, isLoggedIn } = require("../../utils/auth");
 
 Page({
   data: {
-    redirect: "",
-    phone: "",
-    code: "",
-    sending: false
+    redirect: "", // 登录成功后的回跳地址
+    phone: "",    // 手机号
+    code: "",     // 验证码
+    sending: false // 是否正在请求验证码
   },
+
   onLoad(options) {
+    // 接收登录拦截传递的 redirect 参数
     this.setData({ redirect: options.redirect || "" });
   },
+
   onShow() {
+    // 已登录则直接回跳
     if (isLoggedIn()) {
       navigateAfterLogin(this.data.redirect);
     }
   },
+
   onPhoneInput(e) {
     this.setData({ phone: e.detail.value });
   },
+
   onCodeInput(e) {
     this.setData({ code: e.detail.value });
   },
+
+  // 获取验证码（演示版：后端打印验证码到控制台）
   requestCode() {
     const { phone } = this.data;
     if (!phone || phone.length < 6) {
@@ -44,6 +52,8 @@ Page({
         this.setData({ sending: false });
       });
   },
+
+  // 提交登录
   login() {
     const { phone, code } = this.data;
     if (!phone || phone.length < 6) {
@@ -60,6 +70,7 @@ Page({
       data: { phone, code }
     })
       .then((data) => {
+        // 登录成功：写入本地缓存并跳转
         wx.setStorageSync("token", data.token);
         wx.setStorageSync("user", data.user);
         getApp().globalData.user = data.user;

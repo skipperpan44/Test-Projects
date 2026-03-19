@@ -1,20 +1,17 @@
-﻿<view class="container">
+<view class="container">
   <view class="card">
-    <view class="section-title">反馈类型</view>
-    <picker mode="selector" range="{{typeLabels}}" bindchange="onTypeChange">
-      <view class="picker">{{typeLabels[typeIndex]}}</view>
+    <view class="section-title">问题反馈</view>
+    <!-- 反馈类型选择 -->
+    <picker mode="selector" range="{{typeLabels}}" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="picker">类型：{{typeLabels[typeIndex]}}</view>
     </picker>
-  </view>
 
-  <view class="card">
-    <view class="section-title">反馈内容</view>
-    <textarea class="textarea" placeholder="请描述问题或建议" bindinput="onContentInput"></textarea>
-  </view>
+    <!-- 反馈内容输入 -->
+    <textarea class="textarea" placeholder="请输入问题描述" bindinput="onContentInput"></textarea>
 
-  <view class="card">
-    <view class="section-title">联系方式</view>
-    <input class="input" placeholder="手机号/微信号" bindinput="onContactInput" />
-  </view>
+    <!-- 联系方式（选填） -->
+    <input class="input" placeholder="联系方式（选填）" bindinput="onContactInput" />
 
-  <view class="primary-btn" bindtap="submit">提交反馈</view>
+    <button class="primary-btn" bindtap="submit">提交</button>
+  </view>
 </view>

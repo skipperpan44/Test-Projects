@@ -1,13 +1,16 @@
+/* 全局页面基础样式 */
 page {
   background: #f6f7fb;
   color: #0f172a;
   font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
 }
 
+/* 通用页面容器 */
 .container {
   padding: 16rpx 24rpx 40rpx;
 }
 
+/* 通用卡片样式 */
 .card {
   background: #ffffff;
   border-radius: 20rpx;
@@ -16,12 +19,14 @@ page {
   margin-bottom: 20rpx;
 }
 
+/* 小标题 */
 .section-title {
   font-size: 30rpx;
   font-weight: 600;
   margin-bottom: 16rpx;
 }
 
+/* 主按钮 */
 .primary-btn {
   background: #0f766e;
   color: #ffffff;
@@ -31,6 +36,7 @@ page {
   font-weight: 600;
 }
 
+/* 次按钮 */
 .secondary-btn {
   border: 1rpx solid #0f766e;
   color: #0f766e;
@@ -40,6 +46,7 @@ page {
   font-weight: 600;
 }
 
+/* 标签样式（空闲/评分等） */
 .tag {
   display: inline-block;
   font-size: 22rpx;
@@ -51,11 +58,13 @@ page {
   margin-bottom: 10rpx;
 }
 
+/* 次级文字 */
 .muted {
   color: #64748b;
   font-size: 24rpx;
 }
 
+/* 空态提示 */
 .empty-state {
   padding: 40rpx 0;
   text-align: center;

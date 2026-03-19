@@ -1,4 +1,5 @@
-﻿<view class="container" wx:if="{{station && package}}">
+<view class="container" wx:if="{{station && package}}">
+  <!-- 订单确认信息 -->
   <view class="card">
     <view class="section-title">确认信息</view>
     <view class="info-row">
@@ -19,11 +20,13 @@
     </view>
   </view>
 
+  <!-- 费用信息 -->
   <view class="card">
     <view class="section-title">费用</view>
     <view class="price">￥{{package.price}}</view>
   </view>
 
+  <!-- 操作按钮 -->
   <view class="primary-btn" bindtap="payAndStart" wx:if="{{!creating}}">模拟支付并启动</view>
   <view class="secondary-btn" bindtap="justOrder" wx:if="{{!creating}}">仅下单</view>
 </view>

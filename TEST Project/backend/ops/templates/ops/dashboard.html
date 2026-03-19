@@ -1,11 +1,13 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>自助洗车 OA 看板</title>
+  <!-- Chart.js 用于可视化图表 -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
+    /* 页面基础样式 */
     body { font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif; margin: 0; background: #f6f7fb; color: #0f172a; }
     header { background: #0f766e; color: white; padding: 16px 24px; }
     .container { padding: 24px; }
@@ -25,6 +27,7 @@
   </header>
 
   <div class="container">
+    <!-- 快捷入口 -->
     <div class="links">
       <a href="/admin/" target="_blank">进入 Django Admin</a>
       <a href="/admin/api/station/" target="_blank">站点管理</a>
@@ -32,6 +35,7 @@
       <a href="/admin/api/washbay/" target="_blank">工位管理</a>
     </div>
 
+    <!-- 关键指标卡片 -->
     <div class="grid" style="margin-top: 16px;">
       <div class="card"><h3>订单总量</h3><div class="stat">{{ total_orders }}</div></div>
       <div class="card"><h3>取消率</h3><div class="stat">{{ cancel_rate }}%</div></div>
@@ -44,6 +48,7 @@
       </div>
     </div>
 
+    <!-- 图表区 -->
     <div class="grid" style="margin-top: 16px;">
       <div class="card">
         <h3>日客流（订单量）</h3>
@@ -55,6 +60,7 @@
       </div>
     </div>
 
+    <!-- 站点空闲率（估算） -->
     <div class="card" style="margin-top: 16px;">
       <h3>站点空闲率（估算）</h3>
       <table>
@@ -70,6 +76,7 @@
   </div>
 
   <script>
+    // 日订单柱状图
     const dailyCtx = document.getElementById('dailyChart');
     new Chart(dailyCtx, {
       type: 'bar',
@@ -83,6 +90,7 @@
       }
     });
 
+    // 小时订单折线图
     const hourlyCtx = document.getElementById('hourlyChart');
     new Chart(hourlyCtx, {
       type: 'line',

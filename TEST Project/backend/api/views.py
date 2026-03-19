@@ -1,4 +1,11 @@
-﻿import random
+"""
+API 视图（DRF）：负责处理小程序请求。
+重点说明：
+- 站点列表/详情：公开可访问
+- 订单/收藏/反馈：需要登录
+- 短信登录：演示版，不真实发送验证码，仅打印到控制台
+"""
+import random
 from datetime import timedelta
 from math import radians, sin, cos, asin, sqrt
 from django.contrib.auth.models import User
@@ -30,6 +37,7 @@ from .serializers import (
 
 
 def haversine_km(lat1, lon1, lat2, lon2):
+    """计算两点间地理距离（公里），用于站点列表距离排序。"""
     lat1, lon1, lat2, lon2 = map(radians, [lat1, lon1, lat2, lon2])
     dlat = lat2 - lat1
     dlon = lon2 - lon1
@@ -37,7 +45,10 @@ def haversine_km(lat1, lon1, lat2, lon2):
     c = 2 * asin(sqrt(a))
     return 6371 * c
 
+
 class WxLoginView(APIView):
+    """微信登录（后续可用，当前演示版未启用）。"""
+
     permission_classes = [AllowAny]
 
     def post(self, request):
@@ -54,6 +65,7 @@ class WxLoginView(APIView):
             return Response({"detail": "WECHAT_APPID/WECHAT_SECRET is not configured"}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
+            # 调用微信 jscode2session 以换取 openid
             resp = requests.get(
                 "https://api.weixin.qq.com/sns/jscode2session",
                 params={
@@ -78,6 +90,7 @@ class WxLoginView(APIView):
         if not openid:
             return Response({"detail": "wechat auth missing openid"}, status=status.HTTP_400_BAD_REQUEST)
 
+        # 创建/更新用户与 Profile
         with transaction.atomic():
             user, created = User.objects.get_or_create(username=openid)
             profile, _ = UserProfile.objects.get_or_create(user=user, openid=openid)
@@ -93,7 +106,10 @@ class WxLoginView(APIView):
             "user": UserSerializer(user).data,
         })
 
+
 class SmsRequestView(APIView):
+    """短信验证码请求（演示版：写入 DB 并打印到控制台）。"""
+
     permission_classes = [AllowAny]
 
     def post(self, request):
@@ -101,14 +117,19 @@ class SmsRequestView(APIView):
         serializer.is_valid(raise_exception=True)
         phone = serializer.validated_data["phone"]
 
+        # 生成 6 位验证码，5 分钟有效
         code = "".join([str(random.randint(0, 9)) for _ in range(6)])
         expires_at = timezone.now() + timedelta(minutes=5)
         SmsCode.objects.create(phone=phone, code=code, expires_at=expires_at, purpose=SmsCode.PURPOSE_LOGIN)
 
+        # 注意：演示版不发送短信，仅打印控制台
         print(f"[SMS DEMO] phone={phone} code={code}")
         return Response({"ok": True})
 
+
 class SmsLoginView(APIView):
+    """短信验证码登录（校验成功后返回 Token）。"""
+
     permission_classes = [AllowAny]
 
     def post(self, request):
@@ -117,6 +138,7 @@ class SmsLoginView(APIView):
         phone = serializer.validated_data["phone"]
         code = serializer.validated_data["code"]
 
+        # 校验验证码：手机号 + 码 + 用途 + 未过期 + 未使用
         sms = SmsCode.objects.filter(
             phone=phone,
             code=code,
@@ -131,6 +153,7 @@ class SmsLoginView(APIView):
         sms.is_used = True
         sms.save(update_fields=["is_used"])
 
+        # 演示版用户名：phone_手机号
         username = f"phone_{phone}"
         with transaction.atomic():
             user, created = User.objects.get_or_create(username=username)
@@ -145,7 +168,10 @@ class SmsLoginView(APIView):
             "user": UserSerializer(user).data,
         })
 
+
 class StationListView(APIView):
+    """站点列表（公开）：支持距离/评分/空闲数排序。"""
+
     permission_classes = [AllowAny]
 
     def get(self, request):
@@ -154,6 +180,7 @@ class StationListView(APIView):
         lng = request.query_params.get("lng")
         sort = request.query_params.get("sort")
 
+        # 若提供经纬度，则计算距离
         distances = {}
         if lat and lng:
             try:
@@ -174,7 +201,10 @@ class StationListView(APIView):
         serializer = StationSerializer(stations, many=True, context={"distances": distances})
         return Response(serializer.data)
 
+
 class StationDetailView(APIView):
+    """站点详情（公开）。"""
+
     permission_classes = [AllowAny]
 
     def get(self, request, station_id):
@@ -182,14 +212,20 @@ class StationDetailView(APIView):
         serializer = StationDetailSerializer(station)
         return Response(serializer.data)
 
+
 class StationBaysView(APIView):
+    """站点工位列表（公开）。"""
+
     permission_classes = [AllowAny]
 
     def get(self, request, station_id):
         bays = WashBay.objects.filter(station_id=station_id)
         return Response(WashBaySerializer(bays, many=True).data)
 
+
 class PackageListView(APIView):
+    """套餐列表（公开）：可按站点过滤。"""
+
     permission_classes = [AllowAny]
 
     def get(self, request):
@@ -199,9 +235,14 @@ class PackageListView(APIView):
             packages = packages.filter(models.Q(station_id=station_id) | models.Q(station__isnull=True))
         return Response(ServicePackageSerializer(packages, many=True).data)
 
+
 class OrderListCreateView(APIView):
+    """订单列表/创建（登录后）。"""
+
     permission_classes = [IsAuthenticated]
+
     def get(self, request):
+        # 仅返回当前用户订单，避免越权
         orders = Order.objects.filter(user=request.user).select_related("station", "package", "bay").order_by("-created_at")
         return Response(OrderSerializer(orders, many=True).data)
 
@@ -228,14 +269,22 @@ class OrderListCreateView(APIView):
 
         return Response(OrderSerializer(order).data, status=status.HTTP_201_CREATED)
 
+
 class OrderDetailView(APIView):
+    """订单详情（登录后）。"""
+
     permission_classes = [IsAuthenticated]
+
     def get(self, request, order_id):
         order = get_object_or_404(Order.objects.select_related("station", "package", "bay"), id=order_id, user=request.user)
         return Response(OrderSerializer(order).data)
 
+
 class OrderStartView(APIView):
+    """启动洗车（演示流程）：订单进入 running，工位置 busy。"""
+
     permission_classes = [IsAuthenticated]
+
     def post(self, request, order_id):
         order = get_object_or_404(Order.objects.select_related("bay"), id=order_id, user=request.user)
         if order.status not in [Order.STATUS_PAID, Order.STATUS_PENDING]:
@@ -252,8 +301,12 @@ class OrderStartView(APIView):
 
         return Response(OrderSerializer(order).data)
 
+
 class OrderCancelView(APIView):
+    """退订订单：仅 pending/paid 可退订，释放工位。"""
+
     permission_classes = [IsAuthenticated]
+
     def post(self, request, order_id):
         order = get_object_or_404(Order.objects.select_related("bay"), id=order_id, user=request.user)
         if order.status not in [Order.STATUS_PENDING, Order.STATUS_PAID]:
@@ -266,8 +319,12 @@ class OrderCancelView(APIView):
             order.bay.save()
         return Response(OrderSerializer(order).data)
 
+
 class OrderCompleteView(APIView):
+    """结算订单：仅 running 可结算，释放工位。"""
+
     permission_classes = [IsAuthenticated]
+
     def post(self, request, order_id):
         order = get_object_or_404(Order.objects.select_related("bay"), id=order_id, user=request.user)
         if order.status != Order.STATUS_RUNNING:
@@ -280,8 +337,12 @@ class OrderCompleteView(APIView):
             order.bay.save()
         return Response(OrderSerializer(order).data)
 
+
 class FavoriteListCreateView(APIView):
+    """收藏列表/新增（登录后）。"""
+
     permission_classes = [IsAuthenticated]
+
     def get(self, request):
         favorites = Favorite.objects.filter(user=request.user).select_related("station")
         return Response(FavoriteSerializer(favorites, many=True).data)
@@ -293,14 +354,22 @@ class FavoriteListCreateView(APIView):
         favorite, _ = Favorite.objects.get_or_create(user=request.user, station_id=station_id)
         return Response(FavoriteSerializer(favorite).data, status=status.HTTP_201_CREATED)
 
+
 class FavoriteDeleteView(APIView):
+    """删除收藏（登录后）。"""
+
     permission_classes = [IsAuthenticated]
+
     def delete(self, request, favorite_id):
         Favorite.objects.filter(id=favorite_id, user=request.user).delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
+
 class FeedbackCreateView(APIView):
+    """提交反馈（登录后）。"""
+
     permission_classes = [IsAuthenticated]
+
     def post(self, request):
         serializer = FeedbackSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)

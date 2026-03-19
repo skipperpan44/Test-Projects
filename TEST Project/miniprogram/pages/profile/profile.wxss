@@ -1,23 +1,24 @@
+/* 用户卡片 */
 .profile-card {
   display: flex;
   align-items: center;
-  gap: 20rpx;
+  gap: 16rpx;
 }
 
 .avatar {
-  width: 96rpx;
-  height: 96rpx;
+  width: 80rpx;
+  height: 80rpx;
   border-radius: 50%;
-  background: #e2e8f0;
 }
 
 .profile-name {
-  font-size: 30rpx;
+  font-size: 28rpx;
   font-weight: 600;
 }
 
+/* 收藏项 */
 .favorite-item {
-  padding: 14rpx 0;
+  padding: 16rpx 0;
   border-bottom: 1rpx solid #f1f5f9;
 }
 
@@ -25,8 +26,12 @@
   border-bottom: none;
 }
 
+/* 更多服务入口 */
 .action-row {
-  padding: 16rpx 0;
-  color: #0f766e;
-  font-weight: 600;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.action-row:last-child {
+  border-bottom: none;
 }

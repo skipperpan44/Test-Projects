@@ -10,6 +10,7 @@ Page({
     contact: ""
   },
   onShow() {
+    // 反馈页需要登录
     if (!requireAuth()) return;
   },
   onTypeChange(e) {
@@ -21,6 +22,7 @@ Page({
   onContactInput(e) {
     this.setData({ contact: e.detail.value });
   },
+  // 提交反馈
   submit() {
     const { types, typeIndex, content, contact } = this.data;
     if (!content) {

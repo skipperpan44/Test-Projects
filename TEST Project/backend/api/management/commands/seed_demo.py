@@ -1,8 +1,15 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
+"""
+初始化演示数据（仅用于本地/演示环境）。
+注意：
+- 默认只执行一次；若站点已存在将直接退出。
+- 使用 --reset 会清空演示相关数据后重建。
+"""
 from django.core.management.base import BaseCommand
 from django.contrib.auth.models import User
 from django.utils import timezone
 from api.models import Station, WashBay, ServicePackage, Order, Favorite, Feedback, UserProfile
+
 
 class Command(BaseCommand):
     help = "Seed demo data for carwash app"
@@ -11,6 +18,7 @@ class Command(BaseCommand):
         parser.add_argument("--reset", action="store_true", help="Delete existing demo data")
 
     def handle(self, *args, **options):
+        # --reset：清空所有演示相关表
         if options.get("reset"):
             Order.objects.all().delete()
             Favorite.objects.all().delete()
@@ -21,10 +29,12 @@ class Command(BaseCommand):
             UserProfile.objects.all().delete()
             User.objects.filter(username__startswith="openid_").delete()
 
+        # 若已有站点，避免重复初始化覆盖
         if Station.objects.exists():
             self.stdout.write(self.style.WARNING("Stations already exist. Use --reset to recreate."))
             return
 
+        # 站点基础信息（可按城市/地址修改）
         stations_data = [
             ("虹桥自助洗车站", "上海市长宁区虹桥路 123 号", 31.2015, 121.4087),
             ("徐汇滨江洗车站", "上海市徐汇区龙腾大道 88 号", 31.1886, 121.4571),
@@ -51,46 +61,42 @@ class Command(BaseCommand):
             )
             stations.append(station)
 
+            # 每个站点 4 个工位，默认全部空闲
             for idx in range(1, 5):
                 WashBay.objects.create(
                     station=station,
                     code=f"A{idx}",
-                    status=WashBay.STATUS_IDLE if idx % 3 else WashBay.STATUS_BUSY,
+                    status=WashBay.STATUS_IDLE,
                 )
 
-        packages = []
+        # 每个站点 3 个套餐
         for station in stations:
-            packages.append(
-                ServicePackage.objects.create(
-                    station=station,
-                    name="极速冲洗",
-                    price=12.00,
-                    duration_minutes=10,
-                    description="快速清洁",
-                    is_active=True,
-                )
+            ServicePackage.objects.create(
+                station=station,
+                name="极速冲洗",
+                price=12.00,
+                duration_minutes=10,
+                description="快速清洁",
+                is_active=True,
             )
-            packages.append(
-                ServicePackage.objects.create(
-                    station=station,
-                    name="标准洗护",
-                    price=22.00,
-                    duration_minutes=20,
-                    description="含泡沫和水蜡",
-                    is_active=True,
-                )
+            ServicePackage.objects.create(
+                station=station,
+                name="标准洗护",
+                price=22.00,
+                duration_minutes=20,
+                description="含泡沫和水蜡",
+                is_active=True,
             )
-            packages.append(
-                ServicePackage.objects.create(
-                    station=station,
-                    name="深度养护",
-                    price=36.00,
-                    duration_minutes=30,
-                    description="含轮毂清洁",
-                    is_active=True,
-                )
+            ServicePackage.objects.create(
+                station=station,
+                name="深度养护",
+                price=36.00,
+                duration_minutes=30,
+                description="含轮毂清洁",
+                is_active=True,
             )
 
+        # 演示用户与基础数据（收藏/订单/反馈）
         demo_user, _ = User.objects.get_or_create(username="openid_demo")
         UserProfile.objects.get_or_create(user=demo_user, openid="openid_demo", nickname="Demo用户")
 

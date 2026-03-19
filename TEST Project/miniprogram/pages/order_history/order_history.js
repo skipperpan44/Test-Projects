@@ -1,6 +1,7 @@
 const { request } = require("../../utils/api");
 const { requireAuth } = require("../../utils/auth");
 
+// 按用户区分的“本地删除记录”存储 key
 function getDeleteKey(userId) {
   return `order_history_deleted_${userId || "guest"}`;
 }
@@ -8,7 +9,7 @@ function getDeleteKey(userId) {
 Page({
   data: {
     orders: [],
-    manageMode: false,
+    manageMode: false, // 是否进入管理模式（可勾选删除）
     selectedIds: [],
     userId: null
   },
@@ -22,6 +23,7 @@ Page({
     this.setData({ userId });
     this.fetchOrders();
   },
+  // 获取历史订单（仅 completed/canceled），并过滤本地删除记录
   fetchOrders() {
     request({ url: "/orders" })
       .then((data) => {
@@ -34,12 +36,15 @@ Page({
         this.setData({ orders: [] });
       });
   },
+  // 进入/退出管理模式
   toggleManage() {
     this.setData({ manageMode: !this.data.manageMode, selectedIds: [] });
   },
+  // 勾选变化
   onSelectChange(e) {
     this.setData({ selectedIds: e.detail.value.map((v) => Number(v)) });
   },
+  // 删除：仅在本地隐藏（不删除数据库）
   deleteSelected() {
     const { selectedIds, userId } = this.data;
     if (!selectedIds.length) {
@@ -53,6 +58,7 @@ Page({
     this.setData({ selectedIds: [] });
     this.fetchOrders();
   },
+  // 进入详情页
   goDetail(e) {
     const id = e.currentTarget.dataset.id;
     wx.navigateTo({ url: `/pages/order_detail/order_detail?id=${id}` });

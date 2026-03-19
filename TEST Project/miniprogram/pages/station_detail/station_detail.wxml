@@ -1,7 +1,8 @@
-﻿<view class="container" wx:if="{{station}}">
+<view class="container">
+  <!-- 站点封面图 -->
   <image class="cover" src="/assets/station-placeholder.png" mode="aspectFill"></image>
-  <!-- TODO: 可替换为真实站点图片，当前为占位图 -->
 
+  <!-- 站点基本信息 -->
   <view class="card">
     <view class="station-name">{{station.name}}</view>
     <view class="muted">{{station.address}}</view>
@@ -11,28 +12,31 @@
     </view>
   </view>
 
+  <!-- 工位状态 -->
   <view class="card">
     <view class="section-title">工位状态</view>
     <view class="bay-grid">
       <block wx:for="{{station.bays}}" wx:key="id">
-        <view class="bay {{item.status}} {{selectedBayId === item.id ? 'active' : ''}}" bindtap="selectBay" data-id="{{item.id}}" data-status="{{item.status}}">
-          <view>{{item.code}}</view>
-          <view class="bay-status">{{item.status === 'idle' ? '空闲' : item.status === 'busy' ? '使用中' : '维护'}}</view>
+        <view class="bay {{item.status}} {{selectedBayId === item.id ? 'selected' : ''}}" bindtap="selectBay" data-id="{{item.id}}" data-status="{{item.status}}">
+          <view class="bay-code">{{item.code}}</view>
+          <view class="bay-status">{{item.status}}</view>
         </view>
       </block>
     </view>
   </view>
 
+  <!-- 套餐选择 -->
   <view class="card">
-    <view class="section-title">洗车套餐</view>
+    <view class="section-title">套餐选择</view>
     <block wx:for="{{station.packages}}" wx:key="id">
-      <view class="package {{selectedPackageId === item.id ? 'active' : ''}}" bindtap="selectPackage" data-id="{{item.id}}">
+      <view class="package {{selectedPackageId === item.id ? 'selected' : ''}}" bindtap="selectPackage" data-id="{{item.id}}">
         <view class="package-name">{{item.name}}</view>
-        <view class="muted">{{item.description}} · {{item.duration_minutes}}分钟</view>
-        <view class="price">￥{{item.price}}</view>
+        <view class="muted">{{item.description}}</view>
+        <view class="package-price">￥{{item.price}}</view>
       </view>
     </block>
   </view>
 
-  <view class="primary-btn" bindtap="goOrder">立即下单</view>
+  <!-- 下单入口 -->
+  <button class="primary-btn" bindtap="goOrder">立即下单</button>
 </view>

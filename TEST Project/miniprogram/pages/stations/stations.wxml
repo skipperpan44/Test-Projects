@@ -1,9 +1,11 @@
 <view class="container">
+  <!-- 地图区域：展示站点位置 -->
   <view class="card">
     <view class="section-title">地图导航</view>
     <map class="map" longitude="{{longitude}}" latitude="{{latitude}}" markers="{{markers}}" bindmarkertap="onMarkerTap"></map>
   </view>
 
+  <!-- 列表与排序 -->
   <view class="card">
     <view class="sort-row">
       <view class="sort-btn {{sort === 'distance' ? 'active' : ''}}" data-sort="distance" bindtap="changeSort">距离</view>
@@ -23,6 +25,7 @@
         </view>
       </view>
     </block>
+    <!-- 空态提示 -->
     <view class="empty-state" wx:if="{{stations.length === 0}}">
       <view class="empty-text">暂无站点</view>
     </view>

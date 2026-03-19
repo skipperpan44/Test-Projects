@@ -1,3 +1,4 @@
+// Tab 页列表：决定登录后使用 switchTab 还是 redirectTo
 const TAB_PAGES = [
   "/pages/home/home",
   "/pages/stations/stations",
@@ -5,6 +6,7 @@ const TAB_PAGES = [
   "/pages/profile/profile"
 ];
 
+// 判断是否已登录（不包含演示 token）
 function isLoggedIn() {
   const token = wx.getStorageSync("token");
   const user = wx.getStorageSync("user");
@@ -13,6 +15,7 @@ function isLoggedIn() {
   return true;
 }
 
+// 获取当前页面完整路径（带查询参数），用于登录后回跳
 function getCurrentFullPath() {
   const pages = getCurrentPages();
   if (!pages.length) return "/pages/home/home";
@@ -25,6 +28,7 @@ function getCurrentFullPath() {
   return query ? `${route}?${query}` : route;
 }
 
+// 登录拦截：未登录则跳转登录页
 function requireAuth(redirectUrl) {
   if (isLoggedIn()) return true;
   const target = encodeURIComponent(redirectUrl || getCurrentFullPath());
@@ -32,6 +36,7 @@ function requireAuth(redirectUrl) {
   return false;
 }
 
+// 退出登录/切换账号：清空缓存并跳转登录页
 function logout(redirect) {
   wx.removeStorageSync("token");
   wx.removeStorageSync("user");
@@ -44,6 +49,7 @@ function logout(redirect) {
   wx.reLaunch({ url: `/pages/login/login?redirect=${target}` });
 }
 
+// 登录完成后的回跳逻辑
 function navigateAfterLogin(redirect) {
   if (!redirect) {
     wx.switchTab({ url: "/pages/home/home" });

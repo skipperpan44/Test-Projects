@@ -1,9 +1,42 @@
-.history-card {
+/* 顶部管理入口 */
+.history-header {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 16rpx;
 }
 
-.history-info {
+.manage-btn {
+  color: #0f766e;
+}
+
+/* 订单项 */
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+.order-info {
   flex: 1;
+}
+
+.order-title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+/* 删除按钮 */
+.danger-btn {
+  margin-top: 16rpx;
+  background: #ef4444;
+  color: #fff;
+  text-align: center;
+  padding: 16rpx;
+  border-radius: 12rpx;
 }

@@ -1,10 +1,36 @@
+/* 历史订单入口 */
+.history-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 订单卡片 */
+.order-item {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
 .order-title {
   font-size: 28rpx;
   font-weight: 600;
-  margin-bottom: 6rpx;
 }
 
 .status {
-  margin-top: 10rpx;
   color: #0f766e;
+  font-weight: 600;
+}
+
+.mini-btn {
+  margin-top: 12rpx;
+  background: #0f766e;
+  color: #fff;
+}
+
+.between {
+  justify-content: space-between;
 }

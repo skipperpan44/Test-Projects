@@ -1,13 +1,32 @@
 <view class="container">
-  <image class="banner" src="/assets/banner.png" mode="aspectFill"></image>
-  <!-- TODO: 可替换为线上免费横幅图，当前为占位图 -->
-
-  <view class="card quick-actions">
-    <view class="action" bindtap="goStations">附近站点</view>
-    <view class="action" bindtap="scanStart">扫码启动</view>
-    <view class="action" bindtap="goOrders">我的订单</view>
+  <!-- 轮播 Banner -->
+  <view class="banner-wrap">
+    <swiper class="banner-swiper" indicator-dots="true" autoplay="true" interval="4000" circular="true">
+      <block wx:for="{{banners}}" wx:key="*this">
+        <swiper-item>
+          <image class="banner" src="{{item}}" mode="aspectFill"></image>
+        </swiper-item>
+      </block>
+    </swiper>
   </view>
 
+  <!-- 快捷入口 -->
+  <view class="card quick-actions">
+    <view class="action" bindtap="goStations">
+      <image class="action-icon" src="/assets/icons/car-wash.png" mode="aspectFit"></image>
+      <text>附近站点</text>
+    </view>
+    <view class="action" bindtap="scanStart">
+      <image class="action-icon" src="/assets/icons/car-wash.png" mode="aspectFit"></image>
+      <text>扫码启动</text>
+    </view>
+    <view class="action" bindtap="goOrders">
+      <image class="action-icon" src="/assets/icons/car-wash.png" mode="aspectFit"></image>
+      <text>我的订单</text>
+    </view>
+  </view>
+
+  <!-- 推荐站点列表 -->
   <view class="card">
     <view class="section-title">推荐站点</view>
     <block wx:for="{{stations}}" wx:key="id">
@@ -20,6 +39,7 @@
         </view>
       </view>
     </block>
+    <!-- 空态提示 -->
     <view class="empty-state" wx:if="{{stations.length === 0}}">
       <view class="empty-text">暂无推荐站点</view>
     </view>
